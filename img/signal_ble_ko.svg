@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Señal BLE KO - Sin conexión -->
+  
+  <!-- Texto BLE -->
+  <text x="30" y="15" font-family="Arial, sans-serif" font-size="10" fill="#d63031" text-anchor="middle" font-weight="bold">BLE</text>
+  
+  <!-- Símbolo Bluetooth apagado -->
+  <path d="M 25 22 L 35 28 L 25 34 L 25 40 L 38 30 L 25 20 L 25 26 Z" fill="none" stroke="#bdc3c7" stroke-width="2.5" stroke-linejoin="round" opacity="0.3"/>
+  <path d="M 25 22 L 35 32 M 25 34 L 35 24" stroke="#bdc3c7" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  
+  <!-- Barras de señal apagadas -->
+  <rect x="15" y="42" width="6" height="8" rx="1" fill="#bdc3c7" opacity="0.3"/>
+  <rect x="23" y="37" width="6" height="13" rx="1" fill="#bdc3c7" opacity="0.3"/>
+  <rect x="31" y="32" width="6" height="18" rx="1" fill="#bdc3c7" opacity="0.3"/>
+  <rect x="39" y="27" width="6" height="23" rx="1" fill="#bdc3c7" opacity="0.3"/>
+  
+  <!-- X grande indicando sin conexión -->
+  <line x1="18" y1="23" x2="42" y2="47" stroke="#d63031" stroke-width="4" stroke-linecap="round">
+    <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+  </line>
+  <line x1="42" y1="23" x2="18" y2="47" stroke="#d63031" stroke-width="4" stroke-linecap="round">
+    <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Círculo de fondo para la X -->
+  <circle cx="30" cy="35" r="16" fill="none" stroke="#d63031" stroke-width="2" opacity="0.3"/>
+</svg>
