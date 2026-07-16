@@ -46,10 +46,19 @@
     }
     
     .content {
-        overflow-y: scroll;
+        /* overflow-y: scroll; */
         position: sticky;
         top: -10%;        
         height: auto;
+
+
+        /* display: flex; */
+        /* flex-direction: column; */
+        /* flex: 1 1 auto; */
+        /* overflow-y: auto; */
+        /* width: 100%; */
+        /* height: 100%; */
+        /* box-sizing: border-box; */
     }
     
     .visor {
@@ -123,11 +132,16 @@
         background-color: #030000;
         text-align: center;
         height: 30vh;
-        max-width: 70vw;
+        max-width: 80vw;
         margin: 0 auto;
         display: block;
     }
-    .E_imagen {
+    .O_imagen {
+        /* max-width: 100%;
+        max-height: 100%; */
+        
+        /* width: auto;
+        height: auto; */
         -webkit-border-radius: 14px;
         -moz-border-radius: 14px;
         border-radius: 14px;
@@ -135,11 +149,42 @@
         background-color: #030000;
         text-align: center;
         height: 60vh;
-        max-width: 70vw;
+        max-width: 100vw;
+        /* max-width: intrinsic; /* o max-content, según soporte del navegador */
+        /* max-height: intrinsic; */ 
         margin: 0 auto;
         display: block;
     }
-    .E_title{
+    .img-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        /* Si quieres limitar la altura, puedes usar max-height: 90vh; */
+    }
+    .I_imagen {
+        -webkit-border-radius: 14px;
+        -moz-border-radius: 14px;
+        border-radius: 14px;
+        padding: 3px;
+        background-color: #030000;
+        text-align: center;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: 90vh;
+        display: block;
+        object-fit: contain;
+    }
+    #items {
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* width: 100%;
+        height: 100%; */
+        pointer-events: none; /* Opcional, para que no interfiera con la imagen */
+        z-index: 2;
+    }
+    .I_title{
         line-height: 2ex;
         font-size: 3vw;
         color: #faf603;
@@ -208,15 +253,22 @@
     }
     
     .wrap {
+        /* display: flex; */
+        /* margin: auto; */
+        /* overflow: hidden; */
+        /* max-width: 1280px; */
         display: flex;
-        margin: auto;
-        overflow: hidden;
-        max-width: 1280px;
-            }
+        width: 100vw;
+        height: 100vh;
+    }
     
     .rigth-frame {
+        flex: 0 0 20%;
+        max-width: 20%;
+        min-width: 0;
+        height: 100vh;
+        display: flex;
         flex-direction: column;
-        justify-content: space-between;
         padding-top: 90px;
         background: #ff7700;
         border-radius: 0 100px 0 0;
@@ -227,10 +279,14 @@
     }
     
     .left-frame {
-        flex: 1;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        flex: 0 0 80%;
+        max-width: 80%;
+        min-width: 0;
+        height: 100vh;
+        /* flex: 1; */
+        /* flex-direction: column; */
+        /* justify-content: center; */
+        /* align-items: center; */
     }
     
     .ccenter-frame {
@@ -334,20 +390,41 @@
     }
     
     .bar-panel {
-        display: flex;
-        height: 32px;
-        background: #ff7700;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 6vh;
+    background: #ff7700;
+    padding: 0 1vw;
+    gap: 1vw;
+    flex-wrap: wrap;
+    }
+
+    /* Responsive bar-panel for mobile */
+    @media (max-width: 700px) {
+        .bar-panel {
+            flex-direction: column;
+            height: auto;
+            padding: 1vw 0.5vw;
+            gap: 2vw;
+        }
+        .bar-panel > * {
+            width: 100%;
+            margin: 0.5vw 0;
+            font-size: 5vw !important;
+        }
     }
     
     .corner-bg {
-        height: 40px;
+        height: 5vh;
         background: #ff7700;
     }
     
     .corner {
         background: #000000;
-        height: 40px;
-        border-radius: 0 40px 0 0;
+        height: 5vh;
+        border-radius: 0 5vh 0 0;
     }
     .modos_visualizacion{     
         position: absolute;
@@ -392,6 +469,33 @@
         display: none;
     }
     
+    /* Indicador de señal BLE */
+    .ble-signal {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+    }
+    
+    .ble-signal svg {
+        vertical-align: middle;
+    }
+    
+    .ble-signal .bar {
+        transition: fill 0.3s ease;
+    }
+    
+    .ble-signal .bar.active {
+        fill: #4CAF50;
+    }
+    
+    .ble-signal .bar.weak {
+        fill: #FF9800;
+    }
+    
+    .ble-signal .bar.poor {
+        fill: #F44336;
+    }
+    
     .boton_sup,
     .bot_actualiza {
         position: absolute;
@@ -415,13 +519,29 @@
     
     
     .boto {
-        padding: 10px 30px 0px 5px;
-        border-top: 5px solid #000;
+        padding: 10px;
+        border-bottom: 5px solid #000;
         font-weight: 700;
         -webkit-transition-duration: 0.3s;
         -webkit-transition-delay: 0.3s;
         transition-duration: 0.3s;
         transition-delay: 0.3s;
+    }
+
+    .boto.boto-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 5px;
+        cursor: pointer;
+        min-height: 50px;
+    }
+
+    .boto.boto-icon svg {
+        width: min(60%, 40px);
+        max-width: 40px;
+        height: auto;
+        display: block;
     }
 
     .grafica{
@@ -436,9 +556,9 @@
     
     .minimiza_ICO {
         position: relative;
-        top: -50px;
-        left: 30%;
-        width: 32px;
+        top: -80px;
+        left: 40%;
+        width: 50px;
     }
     
     .boto:active,
@@ -521,8 +641,7 @@
         }
       }
     .Item_7seg{
-        height: 2vw;        
-        background: rgba(0, 0, 0, 0.726);
+        height: 2vw;
         padding-top: 0.7vw;
     }
       .num_leyenda{      
@@ -550,7 +669,9 @@
     }
     .dis_7seg{
         font-family: myfont;        
-        font-size: 5.0vw;
+        font-size: 4.0vw;
+        text-align: right;
+        /* border: 50px solid rgba(0, 0, 0, 0); */
     }
     @-webkit-keyframes alarmC {
         from {
@@ -653,4 +774,37 @@
     
     #configModal button:active {
         transform: scale(0.98);
+    }
+
+    /* ============= ESTILOS MODAL COMPARTIR ============= */
+    .popup-share-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 10px;
+        background: #f5f5f5;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: 'Avenir Next Condensed', sans-serif;
+        font-size: clamp(0.8rem, 2vw, 1rem);
+        font-weight: 700;
+        color: #212934;
+        transition: all 0.2s;
+    }
+
+    .popup-share-btn svg {
+        width: clamp(36px, 8vw, 56px);
+        height: auto;
+    }
+
+    .popup-share-btn:hover {
+        background: #fff3e0;
+        transform: scale(1.04);
+    }
+
+    .popup-share-btn:active {
+        transform: scale(0.97);
     }

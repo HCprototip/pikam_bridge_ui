@@ -1,0 +1,58 @@
+{
+  "type_visu": [
+    {
+      "titol": "",
+      "texto": "TEXTO",
+      "img": "img/FN_1.svg",
+      "DR_RING": "DDDDEDDDDFDDDDGDDDDHDDDDL",
+      "items": [
+        {
+          "tipo": "disp",
+          "posX": 16,
+          "posY": 82,
+          "color": "orange",
+          "id": "E"
+        },
+        {
+          "tipo": "disp",
+          "posX": 36,
+          "posY": 82,
+          "color": "orange",
+          "id": "F"
+        },
+        {
+          "tipo": "disp",
+          "posX": 56,
+          "posY": 82,
+          "color": "orange",
+          "id": "G"
+        },
+        {
+          "tipo": "disp",
+          "posX": 78,
+          "posY": 82,
+          "color": "#0074bf",
+          "id": "H"
+        },
+        {
+          "tipo": "neto",
+          "texto": "KG NETOS",
+          "posX": 25,
+          "posY": 40,
+          "color": "green",
+          "medida": 0.7,
+          "id": "L"
+        },        
+        {
+          "tipo": "total",
+          "texto": 0,
+          "posX": 50,
+          "posY": 25,
+          "color": "yellow",
+          "medida": 1.5,
+          "id": "D"
+        }
+      ]
+    }
+  ]
+}

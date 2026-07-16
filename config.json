@@ -1,7 +1,8 @@
 {
+    "MODO": 1, 
     "W": {
-        "AP_SSID": "Pikam_AP",
-        "AP_PASS": "12345678",   
+        "AP_SSID": "Pikam_7481",
+        "AP_PASS": "28057481",   
         "AP_IP": "10.0.1.1",     
         "SSID": "vodafone7190",  
         "PASS": "386RWQUVR3M5KX",
@@ -15,8 +16,8 @@
         "ModVis": "0"
     },
     "TEST": {
-        "AP_SSID": "Pikam_AP",
-        "AP_PASS": "12345678",
+        "AP_SSID": "Pikam_7481",
+        "AP_PASS": "28057481",
         "AP_IP": "10.0.1.1",
         "SSID": "vodafone7190",
         "PASS": "386RWQUVR3M5KX",
@@ -25,5 +26,11 @@
         "SN": "",
         "PDNS": "80.58.61.250",
         "SDNS": "80.58.61.254"
+    },
+    "TRACKER": {
+        "BAUD": "9600",
+        "FORMAT": "00000",
+        "PRE": "PRE_",
+        "SUF": "_SUF0D"
     }
 }

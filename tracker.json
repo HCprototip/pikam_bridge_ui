@@ -1,0 +1,9 @@
+{
+    "TIPO": 1, 
+    "PARAMS": {
+        "BAUD": "9600",
+        "FORMAT": "00000",
+        "PRE": "PRE_",
+        "SUF": "_SUF\x0D"
+    }
+}

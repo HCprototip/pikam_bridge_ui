@@ -43,10 +43,10 @@ var cont = [
     ["img_minimiza", "img/minimiza.svg"],
     ["conn_OK", "img/CONN_OK.svg"],
     ["conn_KO", "img/CONN_KO.svg"],
-    ["EstibaFrontWheels_svg", "img/EstibaFrontWheels.svg"],
-    ["EstibaFrontTruck_svg", "img/EstibaFrontTruck.svg"],
-    ["EstibaFixed_svg", "img/EstibaFixed.svg"],
-    ["E_image","img/fondotest4.jpg"]
+    ["I_image","img/FN_1.svg"]
+    // ["EstibaFrontWheels_svg", "img/EstibaFrontWheels.svg"],
+    // ["EstibaFrontTruck_svg", "img/EstibaFrontTruck.svg"],
+    // ["EstibaFixed_svg", "img/EstibaFixed.svg"]
     // ["actualiza_svg", "img/actualiza.svg"]  // està al CSS :(
 ]
 var It = cont.length;
@@ -61,8 +61,33 @@ function MuestraCarga(txt, progreso){
 function TodoCargado(){
     document.getElementById("L_content").style.display = "none";
 }
+
+// ============= MODAL COMPARTIR =============
+// Definidas aquí porque first.js carga de forma directa (sin lazy load)
+function openShareModal() {
+    document.getElementById('shareModal').style.display = 'flex';
+}
+function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+}
+function shareWhatsapp() {
+    var peso = document.getElementById('D')?.innerHTML || '?';
+    var text = encodeURIComponent('Hola, mi camión pesa ' + peso + ' kg');
+    window.open('https://wa.me/?text=' + text, '_blank');
+}
+function shareEmail() {
+    var subject = encodeURIComponent('PIKAM - ' + document.title);
+    var body = encodeURIComponent('Accede al sistema PIKAM: ' + location.href);
+    location.href = 'mailto:?subject=' + subject + '&body=' + body;
+}
+// function shareTracker() {
+//     var trackerUrl = location.origin + '/';
+//     window.open(trackerUrl, '_blank');
+// }
+
 var scripts = [
-    "scripts.js", "ws.js", "type_cent.js", "graf.js", "Chart.js",  "NoSleep.js", "BLE.js" // <-- es carreguen en ordre invers <--
+    // "scripts.js", "ws.js", "type_cent.js", "graf.js", "Chart.js",  "NoSleep.js"// <-- es carreguen en ordre invers <--
+    "scripts.js", "ws.js", "type_cent.js", "NoSleep.js"// <-- es carreguen en ordre invers <--
 ]
 var Its = scripts.length;
 var TotalIt = It + Its;

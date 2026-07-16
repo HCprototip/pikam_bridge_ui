@@ -1,4 +1,4 @@
-//////////////////////////////////////////////// BLE
+//////////////////////////////////////////////// WIFI
 console.log("-EXE scripts");
 updateOnlineStatus();
 
@@ -27,6 +27,9 @@ window.addEventListener('DOMContentLoaded', function() { //DOMContentLoaded
     updateOnlineStatus();
 });
 window.addEventListener("resize", Resize);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', Resize);
+}
 
 document.addEventListener('webkitfullscreenchange', function(e) {
     screenchange();
@@ -39,12 +42,13 @@ document.addEventListener('fullscreenchange', function(e) {
 }, false);
 
 var msg_timerOut = setTimeout(msg_OUT, 3000);
-var t_ble_watch = setInterval(ble_watch, 5000);
+var t_ws_watch = setInterval(ws_watch, 5000);
 var t_reconnect;
 
 function screenchange() {
+    console.log("SCREEN CHANGE");
     document.getElementById("minimiza").style.display = isFullScreen() ? "block" : "none";
-    I_image_OK(mode_visu);
+    if (TC) ReposicionaItems(mode_visu);
 }
 function Reset_msg_tOUT() {
     clearTimeout(msg_timerOut);
@@ -59,32 +63,43 @@ function msg_OUT() {
     obj.txt0 = "SIN DATOS";
     obj.txt1 = "";
     obj.pes = "-----";
-    obj.img = "";
+    obj.img = ""; 
     Rebut(JSON.stringify(obj));
     connectat = false;
 }
-function ble_watch() {
-    // Monitorear estado BLE
-    if (!IsBLEConnected() && connectat) {
-        EstatConn(false);
-    }
+function ws_watch() {
+    if (navigator.onLine & ws.readyState == ws.CLOSE) OpenWebsocket();
 }
 function updateOnlineStatus(event) {
-    // Para BLE no dependemos de navigator.onLine
-    console.log("Navegador online:", navigator.onLine);
-    
-    if (!navigator.bluetooth) {
-        console.error("Web Bluetooth no disponible");
-        return;
+    if (navigator.onLine) {
+        console.log("ONLINE!!!");
+        clearInterval(t_reconnect);
+        clearTimeout(msg_timerOut);
+        setTimeout(function() {
+        OpenWebsocket();
+        }, 1000);
+        if (typeof WebSocket === "undefined") DebugHTML("ESTE NAVEGADOR NO SOPORTA WS");
+        //document.getElementById("popup").style.display = "none";
+        //preCarga.src = "img/MC_sinconex.jpg";
+    } else {
+        console.log("OFFLINE :( ");
+        EstatConn(false);
+        //document.getElementById("popup").style.display = "block";
+        t_reconnect = setInterval(Reload, 10000);
     }
 }
 function Reload() {
     console.log("RELOAAAAD");
     location.reload();
 }
+let _resizeTimer;
 function Resize(){
-    ChartResice();
-    I_Image_OK(mode_visu);
+    console.log("RESIZE ====================================");
+    //ChartResice();
+    clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(function() {
+        if (TC) ReposicionaItems(mode_visu);
+    }, 150);
 }
 function DebugHTML(str) {
     document.getElementById("debug").innerHTML = str;
@@ -152,27 +167,34 @@ function Rebut(data) {
     console.log("REBUT" + data);
     var msg = JSON.parse(data);
     if (msg == null) return;
-    
+        
     // Manejar recepción de configuración actual
     if (msg.GET_RC !== undefined) {
         document.getElementById('config_net').value = msg.GET_RC.NET || '';
         document.getElementById('config_adress').value = msg.GET_RC.ADRESS || '';
         document.getElementById('config_freq').value = msg.GET_RC.CHANNEL || '';
         document.getElementById('config_response').style.display = 'none';
+    }    
+    // Manejar respuesta del tracker
+    if (msg.tracker_resp !== undefined) {
+        if (msg.tracker_resp === true) {
+            showConfigResponse('✓ ENVIO CORRECTO', true, 'share_response');
+        } else {
+            showConfigResponse('✗ ERROR AL ENVIAR', false, 'share_response');
+        }
     }
-    
     // Manejar respuesta de configuración guardada
     if (msg.SET_RC_RESP !== undefined) {
         if (msg.SET_RC_RESP === true) {
-            showConfigResponse('✓ Configuración guardada correctamente', true);
+            showConfigResponse('✓ CONFIGURACIÓN GUARDADA', true);
             setTimeout(() => {
                 closeConfigModal();
             }, 2000);
         } else {
-            showConfigResponse('✗ Error al guardar configuración', false);
+            showConfigResponse('✗ ERROR AL GUARDAR CONFIGURACIÓN', false);
         }
     }
-    
+ 
     if (msg.txt_bot != undefined) {
         for (c in msg.txt_bot) {
             var txt = msg.txt_bot[c];
@@ -182,16 +204,16 @@ function Rebut(data) {
     }        
     if (msg.cont != undefined) {
         tipo_contenido = msg.cont;
-        document.getElementById("W_content").style.display = tipo_contenido == "W" ? "block" : "none";            
+        document.getElementById("W_content").style.display = tipo_contenido == "W" ? "block" : "none";
         document.getElementById("M_content").style.display = tipo_contenido == "M" ? "block" : "none";            
         document.getElementById("I_content").style.display = tipo_contenido == "I" ? "block" : "none";                    
         // document.getElementById("L_content").style.display = msg.cont == "L" ? "block" : "none";
         document.getElementById("T_content").style.display = tipo_contenido == "T" ? "block" : "none";  // OBSOLTE
         
-        // TESTING RESETEJAR GRAFS ---------
-        if (tipo_contenido != "E"){
-            DeleteGrafs();
-        }
+        // // TESTING RESETEJAR GRAFS ---------
+        // if (tipo_contenido != "E"){
+        //     DeleteGrafs();
+        // }
     }
     if (msg.check_value != undefined){
         document.getElementById("check_ext").checked = msg.check_value;
@@ -304,19 +326,10 @@ function Rebut(data) {
             document.getElementById("ileft").style.display = "none";
         }
     }
-    if (msg.pes != undefined) {   /////////////////////////////// MIRA A VER ;)
-        if (tipo_contenido == "E"){
-            //////////////////////////////////////////////// 1era integració Certtificat
-            // interpreto aqui pq si visualitzem pes estem a pantalla inicial
-            // DebugHTML("CER/CAL: CDC10589:"  + (parseInt(msg.items.item10.slice(1)) == 1?  "OK" : "NOK"))
-            if (document.getElementById("pesTotal") != null){
-                document.getElementById("pesTotal").innerHTML = msg.pes;
-            }
-        } else {
-            document.getElementById("valor").innerHTML = msg.pes;
-        }
-        /* document.getElementById("visor2").innerHTML = "
-                   <div>14500_</div>"; */
+    if (msg.val != undefined) {   /////////////////////////////// MIRA A VER ;)
+   
+            document.getElementById("valor").innerHTML = msg.val;
+       
     }
     if (msg.txt0 != undefined) {
         document.getElementById("txt0").innerHTML = msg.txt0;
@@ -406,7 +419,21 @@ function openConfigModal() {
 function closeConfigModal() {
     document.getElementById('configModal').style.display = 'none';
 }
-
+function tecConfigPlus() {
+    var netInput = document.getElementById('config_net').value;
+    var adressInput = document.getElementById('config_adress').value;
+    freq = parseFloat(document.getElementById('config_freq').value);
+    freq += 0.40;
+    if (freq > 868.00) freq -= freq < 868.09? 4.30 : 5.10;
+    netInput++;
+    if (netInput > 99) {
+        netInput = 0;
+        adressInput++;
+    }
+    document.getElementById('config_freq').value = freq.toFixed(2);
+    document.getElementById('config_adress').value = adressInput;
+    document.getElementById('config_net').value = netInput;
+}
 function sendConfig() {
     const net = document.getElementById('config_net').value.trim().toUpperCase();
     const adress = document.getElementById('config_adress').value.trim().toUpperCase();
@@ -448,8 +475,8 @@ function sendConfig() {
     showConfigResponse('Enviando configuración...', true);
 }
 
-function showConfigResponse(message, isSuccess) {
-    const responseDiv = document.getElementById('config_response');
+function showConfigResponse(message, isSuccess, targetId = 'config_response') {
+    const responseDiv = document.getElementById(targetId);
     responseDiv.textContent = message;
     responseDiv.style.display = 'block';
     responseDiv.style.background = isSuccess ? '#4CAF50' : '#f44336';
@@ -464,7 +491,7 @@ function showConfigResponse(message, isSuccess) {
 }
 
 // Validación en tiempo real para campos hexadecimales
-document.addEventListener('DOMContentLoaded', function() {
+// document.addEventListener('DOMContentLoaded', function() {
     const hexInputs = ['config_net', 'config_adress'];
     hexInputs.forEach(id => {
         const input = document.getElementById(id);
@@ -474,14 +501,15 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
-});
+// });
 
 // ============= MENÚ HAMBURGUESA =============
-document.addEventListener('DOMContentLoaded', function() {
+// document.addEventListener('DOMContentLoaded', function() {
     var btn = document.getElementById('menuBtn');
     var menu = document.getElementById('menuDesplegable');
     if (btn && menu) {
         btn.addEventListener('click', function(e) {
+            console.log("MENU CLICK");
             e.stopPropagation();
             menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
         });
@@ -489,5 +517,27 @@ document.addEventListener('DOMContentLoaded', function() {
             menu.style.display = 'none';
         });
     }
-});
+// });
 
+// ============= MODAL COMPARTIR =============
+function openShareModal() {
+    document.getElementById('shareModal').style.display = 'flex';
+}
+function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+}
+function shareWhatsapp() {
+    var url = encodeURIComponent(location.href);
+    var text = encodeURIComponent('PIKAM - ' + document.title + ': ');
+    window.open('https://wa.me/?text=' + text + url, '_blank');
+}
+function shareEmail() {
+    var subject = encodeURIComponent('PIKAM - ' + document.title);
+    var body = encodeURIComponent('Accede al sistema PIKAM: ' + location.href);
+    location.href = 'mailto:?subject=' + subject + '&body=' + body;
+}
+function shareTracker() {
+    showConfigResponse('ENVIANDO DATOS...', true, 'share_response');
+    const obj = { tracker: 'send_tot' };
+    ws.send(JSON.stringify(obj));
+}

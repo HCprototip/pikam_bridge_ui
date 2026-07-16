@@ -1,0 +1,22 @@
+{
+    "TRACKER": [
+        {
+            "id": "tracker_1",
+            "name": "Tracker 1",
+            "type": "GPS",
+            "connection": "RS232",
+            "bauds": 115200,
+            "prefix": "$GPGGA",
+            "sufix": "\r\n"
+        },
+        {
+            "id": "tracker_2",
+            "name": "Tracker 2",
+            "type": "GPS",
+            "connection": "RS232",
+            "bauds": 115200,
+            "prefix": "$GPGGA",
+            "sufix": "\r\n"
+        }
+    ]
+}
