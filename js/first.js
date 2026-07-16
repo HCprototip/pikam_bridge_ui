@@ -86,6 +86,7 @@ function shareEmail() {
 // }
 
 var useBLE = location.pathname.includes('ble.html');
+console.log("useBLE: " + useBLE);
 var scripts = [
     // "scripts.js", "ws.js", "type_cent.js", "graf.js", "Chart.js",  "NoSleep.js"// <-- es carreguen en ordre invers <--
     "scripts.js", useBLE ? "BLE.js" : "ws.js", "type_cent.js", "NoSleep.js"// <-- es carreguen en ordre invers <--
