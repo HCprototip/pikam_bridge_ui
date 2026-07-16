@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-ES">
 <head>
-    <title>BASCULA Pikam</title>
+    <title>BASCULA Pikam BLE</title>
     <meta charset="utf-8" />
     <meta name="description" content="Descripció">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,33 +21,34 @@
                     <img class="conn_ICO" width="100px" alt="conexion" id="conn_KO">
                     <div class="conn_punt" id="conn_punt"></div>
                 </div>
-                <!-- BOTÓN DE MENÚ HAMBURGUESA (COMÚN) -->
-                <div class="menu-hamburguesa" id="menuBtn" tabindex="0" aria-label="Abrir menú" title="Menú" style="position:absolute; top:10px; left:10px; z-index:1000; cursor:pointer;">
-                    <span class="menu-bar" style="display:block;width:30px;height:4px;background:#333;margin:6px 0;"></span>
-                    <span class="menu-bar" style="display:block;width:30px;height:4px;background:#333;margin:6px 0;"></span>
-                    <span class="menu-bar" style="display:block;width:30px;height:4px;background:#333;margin:6px 0;"></span>
-                </div>
-                <!-- MENÚ DESPLEGABLE (COMÚN) -->
-                <div class="menu-desplegable" id="menuDesplegable" style="display:none; position:absolute; top:50px; left:10px; background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); min-width:180px; z-index:1001;">
-                    <!-- COMÚN: Opción de configuración del transceiver -->
-                    <div class="menu-opcion" onclick="openConfigModal()" style="padding:12px 18px;cursor:pointer;">CONFIGURAR TRANSCIEVER</div>
-                    <!-- Aquí se añadirán más opciones -->
-                </div>
                 <!-- SOLO BLE: Botón de conexión BLE y actualización -->
                 <div style="position: absolute; left: 150px; top: inherit; display: flex; gap: 10px;">
                     <div class="bot_actualiza" style="position: relative; left: 0;" onclick="ConnectBLE()" id="btn_connect_ble">CONECTAR BLE</div>
                     <div class="bot_actualiza" style="position: relative; left: 0;" onclick=Reload()>ACTUALIZA</div>
                 </div>
                 <!-- COMÚN: Modos de visualización -->
-                <div class="modos_visualizacion">
+                <!-- <div class="modos_visualizacion">
                     <input title="tit" type="checkbox" id="check_ext" onchange = Switch(this.checked)>EXTENDIDO</input>
-                </div>
+                </div>           -->
             </div>
             <div class="corner-bg">
                 <div class="corner"></div>
             </div>
         
             <div class="content" id="content">
+                <div id="M_content" style = "display: none">
+                    <div class="text" id="txt0">CARGANDO</div>
+                        <div class="ccenter-frame" id = "ccenter"  onclick=Boto(0)>
+                            <div class="icenter-frame" id="centerfix">
+                                <div class="valor mega" id="visor"><span style='color: #333333;'>88888</span></div>
+                            </div>
+                            <div class="ileft-frame" id="ileft">
+                                <div class="valor2" id="txt_unidades">KG</div>
+                                <div class="valor2" id="txt_tipo_peso">TOTAL</div>
+                            </div>
+                        </div>
+                    <div class="text" id='txt1'>ESPERE</div>
+                </div>
                 <div id="W_content" style = "display: none">
                     <div class="text" id="txt0">CARGANDO</div>
                         <div class="ccenter-frame" id = "ccenter"  onclick=Boto(0)>
@@ -61,10 +62,12 @@
                         </div>
                     <div class="text" id='txt1'>ESPERE</div>
                 </div>
+
                 <div id="I_content"  style = "display: none; " onclick=Boto(0)>
                     <div class="I_title" id='I_title'></div> 
-                    <img class='I_imagen' id="I_image" alt="imagen"></img>                  
-                    <div id="items" >
+                        <div id="items"></div>
+                    <div class="img-container">
+                        <img class="I_imagen" id="I_image" alt="imagen">
                     </div>
                     <div class="dummyes" style = "display: none" > 
                         <div id="Estiba_front">
@@ -92,7 +95,7 @@
                         <div id="I_dis_7seg_dummy" class = "Item_7seg">
                             <span class = "num_leyenda">5</span>
                             <span class = "text_leyenda">TEXT</span>                       
-                            <span class="dis_7seg" id="item_dummy" >0000</span>
+                            <span class="dis_7seg" id="item_dummy" >00000</span>
                         </div>                        
                         <div id="Chart_dummy" class="grafCont">
                             <canvas width="200px" height="60px"></canvas>
@@ -130,6 +133,79 @@
                     <div class="boto" id='bot4' onclick=Boto(1)>MENU</div>
                     <div class="boto" id='bot5' onclick=BotoF(0)>IMP</div>
                 </div>
+                <!-- BOTONES INFERIORES en rigth-frame -->
+                <div style="margin-top: auto; position: relative;">
+                    <!-- Botón Compartir -->
+                    <div class="boto boto-icon" id="shareBtn" tabindex="0" aria-label="Compartir" title="Compartir" onclick="openShareModal()">
+                        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="5"  r="4" fill="none" stroke="#000" stroke-width="2.5"/>
+                            <circle cx="6"  cy="15" r="4" fill="none" stroke="#000" stroke-width="2.5"/>
+                            <circle cx="24" cy="25" r="4" fill="none" stroke="#000" stroke-width="2.5"/>
+                            <line x1="10" y1="13" x2="20" y2="7"  stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="10" y1="17" x2="20" y2="23" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <!-- Menú hamburguesa -->
+                    <div class="menu-desplegable" id="menuDesplegable" style="display:none; position:absolute; bottom:100%; right:0; background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); min-width:180px; z-index:1001;">
+                        <div class="menu-opcion" onclick="openConfigModal()" style="padding:12px 18px;cursor:pointer;">CONFIGURAR TRANSCIEVER</div>
+                        <!-- Aquí se añadirán más opciones -->
+                    </div>
+                    <div class="boto boto-icon" id="menuBtn" tabindex="0" aria-label="Abrir menú" title="Menú">
+                        <svg viewBox="0 0 30 24" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="1"  width="30" height="4" rx="2" fill="#000"/>
+                            <rect x="0" y="10" width="30" height="4" rx="2" fill="#000"/>
+                            <rect x="0" y="19" width="30" height="4" rx="2" fill="#000"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Compartir -->
+    <div id="shareModal" class="popup" style="display: none;">
+        <div class="popup_content" style="max-width: 420px;">
+            <h2 style="margin: 0 0 20px 0; color: #212934; font-size: 1.8rem; text-align: center;">COMPARTIR</h2>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 20px;">
+
+                <!-- WhatsApp -->
+                <button class="popup-share-btn" onclick="shareWhatsapp()">
+                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="15" fill="#25D366"/>
+                        <path d="M22.5 19.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.2 3 1.3 3.2c.1.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.8.7.8.3 1.5.2 2 .1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z" fill="#fff"/>
+                        <path d="M16 5C9.9 5 5 9.9 5 16c0 1.9.5 3.7 1.4 5.3L5 27l5.9-1.5C12.4 26.5 14.2 27 16 27c6.1 0 11-4.9 11-11S22.1 5 16 5zm0 20c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.5.9.9-3.4-.2-.3C7.2 19.3 7 17.7 7 16 7 11 11 7 16 7s9 4 9 9-4 9-9 9z" fill="#fff"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </button>
+
+                <!-- Email -->
+                <button class="popup-share-btn" onclick="shareEmail()">
+                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="6" width="28" height="20" rx="3" fill="#4c53af"/>
+                        <polyline points="2,6 16,18 30,6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Email</span>
+                </button>
+
+                <!-- Tracker -->
+                <button class="popup-share-btn" onclick="shareTracker()">
+                    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3C11 3 7 7.1 7 12.2c0 7.2 9 16.8 9 16.8s9-9.6 9-16.8C25 7.1 21 3 16 3z" fill="#ff7700"/>
+                        <circle cx="16" cy="12" r="3.5" fill="#fff"/>
+                    </svg>
+                    <span>Tracker</span>
+                </button>
+            </div>
+
+            <!-- Respuesta tracker -->
+            <div id="share_response" style="display:none; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 1rem; text-align: center;"></div>
+
+            <!-- Botón cerrar -->
+            <div style="display: flex;">
+                <button onclick="closeShareModal()"
+                        style="flex: 1; padding: 12px; font-size: 1.2rem; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                    CERRAR
+                </button>
             </div>
         </div>
     </div>
@@ -164,6 +240,10 @@
 
                 <!-- Botones -->
                 <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button onclick="tecConfigPlus()" 
+                            style="flex: 1; padding: 12px; font-size: 1.2rem; background: #d69546; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                        +
+                    </button>
                     <button onclick="sendConfig()" 
                             style="flex: 1; padding: 12px; font-size: 1.2rem; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
                         GUARDAR

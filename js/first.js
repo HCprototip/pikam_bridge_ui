@@ -85,9 +85,10 @@ function shareEmail() {
 //     window.open(trackerUrl, '_blank');
 // }
 
+var useBLE = location.pathname.includes('ble.html');
 var scripts = [
     // "scripts.js", "ws.js", "type_cent.js", "graf.js", "Chart.js",  "NoSleep.js"// <-- es carreguen en ordre invers <--
-    "scripts.js", "ws.js", "type_cent.js", "NoSleep.js"// <-- es carreguen en ordre invers <--
+    "scripts.js", useBLE ? "BLE.js" : "ws.js", "type_cent.js", "NoSleep.js"// <-- es carreguen en ordre invers <--
 ]
 var Its = scripts.length;
 var TotalIt = It + Its;
