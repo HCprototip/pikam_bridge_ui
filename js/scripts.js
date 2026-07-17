@@ -15,6 +15,7 @@ var tipo_contenido = "W";
 var remolque_actual = 0;
 var VisuFons = 0;
 var type_cent = 0;
+var PesoTotal = 0;
 
 
 // document.getElementById("P_content").style.display = "none";
@@ -221,6 +222,7 @@ function Rebut(data) {
     if (msg.items != undefined) {
         it = msg.items
         for (c in it) {
+            PesoTotal = it[c];
             target = document.getElementById(c);
             if (target == null) {
                 console.log("NO TROBAT ITEM: " + c);
@@ -528,8 +530,8 @@ function closeShareModal() {
 }
 function shareWhatsapp() {
     var url = encodeURIComponent(location.href);
-    var text = encodeURIComponent('PIKAM - ' + document.title + ': ');
-    window.open('https://wa.me/?text=' + text + url, '_blank');
+    var text = encodeURIComponent('Hola! Mi camión pesa ' + PesoTotal + ' kg. ');
+    window.open('https://wa.me/?text=' + text, '_blank');
 }
 function shareEmail() {
     var subject = encodeURIComponent('PIKAM - ' + document.title);
