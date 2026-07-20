@@ -227,7 +227,7 @@ function Rebut(data) {
             }
             target = document.getElementById(c);
             if (target == null) {
-                console.log("NO ITEM: " + c);
+                console.log("NO TROBAT ITEM: " + c);
                 continue;
             }
             target.innerHTML = it[c];
