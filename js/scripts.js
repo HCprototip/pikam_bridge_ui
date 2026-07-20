@@ -222,7 +222,10 @@ function Rebut(data) {
     if (msg.items != undefined) {
         it = msg.items
         for (c in it) {
-            PesoTotal = it[c];
+            if (c == "D") {
+                PesoTotal = it[c];
+                console.log("PESO TOTAL: " + PesoTotal);
+            }
             target = document.getElementById(c);
             if (target == null) {
                 console.log("NO TROBAT ITEM: " + c);
