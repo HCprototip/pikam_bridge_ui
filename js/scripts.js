@@ -224,11 +224,10 @@ function Rebut(data) {
         for (c in it) {
             if (c == "D") {
                 PesoTotal = it[c];
-                console.log("PESO TOTAL: " + PesoTotal);
             }
             target = document.getElementById(c);
             if (target == null) {
-                console.log("NO TROBAT ITEM: " + c);
+                console.log("NO ITEM: " + c);
                 continue;
             }
             target.innerHTML = it[c];
