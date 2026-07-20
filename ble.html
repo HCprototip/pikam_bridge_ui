@@ -197,8 +197,28 @@
                 </button>
             </div>
 
-            <!-- Respuesta tracker -->
+            <!-- Respuesta tracker (existente) -->
             <div id="share_response" style="display:none; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 1rem; text-align: center;"></div>
+
+            <!-- REGISTRAR PESADA (Firebase) -->
+            <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 4px 0 14px;">
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 0.75rem; font-weight: 600; color: #666; letter-spacing: 1px;">MATRÍCULA</label>
+                    <input type="text" id="mat" placeholder="1234ABC" maxlength="12"
+                           style="padding: 8px; font-size: 1rem; border: 2px solid #ddd; border-radius: 4px; text-transform: uppercase; font-family: inherit;">
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 0.75rem; font-weight: 600; color: #666; letter-spacing: 1px;">ALBARÁN</label>
+                    <input type="text" id="alb" placeholder="ALB-001" maxlength="20"
+                           style="padding: 8px; font-size: 1rem; border: 2px solid #ddd; border-radius: 4px; font-family: inherit;">
+                </div>
+            </div>
+            <button onclick="RegistrarPesada()"
+                    style="width: 100%; padding: 12px; font-size: 1.1rem; background: #ff7700; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px;">
+                📍 REGISTRAR PESADA
+            </button>
+            <div id="fb_tracker_response" style="display:none; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 1rem; text-align: center;"></div>
 
             <!-- Botón cerrar -->
             <div style="display: flex;">
@@ -260,7 +280,15 @@
         </div>
     </div>
 
+<!-- Elementos requeridos por scripts.js -->
+<input type="hidden" id="dt">
+<span id="alt" style="display:none"></span>
+
 </body>
+<!-- Firebase Tracker -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/firebase.js"></script>
 <!-- <script src="js/NoSleep.js"></script> -->
 <!-- <script src="js/type_cent.js"></script> -->
 <!-- <script src="js/ws.js"></script> -->
