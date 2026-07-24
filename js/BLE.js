@@ -18,6 +18,7 @@ let dataBuffer = '';
 // Intentar reconectar automáticamente al cargar la página
 async function AutoConnectBLE() {
     try {
+        console.log('RECONECTANDO???');
         // Verificar si hay dispositivos previamente autorizados
         if (!navigator.bluetooth || !navigator.bluetooth.getDevices) {
             console.log('Web Bluetooth API no soportada o getDevices no disponible');
