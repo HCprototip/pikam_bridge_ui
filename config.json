@@ -15,17 +15,8 @@
     "P": {
         "ModVis": "0"
     },
-    "TEST": {
-        "AP_SSID": "Pikam_7481",
-        "AP_PASS": "28057481",
-        "AP_IP": "10.0.1.1",
-        "SSID": "vodafone7190",
-        "PASS": "386RWQUVR3M5KX",
-        "IP": "",
-        "GW": "",
-        "SN": "",
-        "PDNS": "80.58.61.250",
-        "SDNS": "80.58.61.254"
+    "D": {
+        "MATRICULA": "0000ABC"
     },
     "TRACKER": {
         "BAUD": "9600",
