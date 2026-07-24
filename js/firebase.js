@@ -34,7 +34,6 @@ function _showFbResponse(msg, ok) {
     el.style.background = ok ? '#4CAF50' : '#f44336';
     el.style.color = 'white';
     if (ok) setTimeout(() => { el.style.display = 'none'; }, 3000);
-    console.log("AQUI DESPUES");
 }
 
 function RegistrarPesada() {
