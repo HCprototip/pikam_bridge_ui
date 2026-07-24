@@ -60,6 +60,7 @@ function MuestraCarga(txt, progreso){
 }
 function TodoCargado(){
     document.getElementById("L_content").style.display = "none";
+    console.log("TODO CARGADOOOOOOOOO");
     if (typeof AutoConnectBLE === 'function') AutoConnectBLE();
 }
 
