@@ -21,7 +21,7 @@ async function AutoConnectBLE() {
         // Verificar si hay dispositivos previamente autorizados
         if (!navigator.bluetooth || !navigator.bluetooth.getDevices) {
             console.log('Web Bluetooth API no soportada o getDevices no disponible');
-            return;
+            // return;
         }
         
         const devices = await navigator.bluetooth.getDevices();
