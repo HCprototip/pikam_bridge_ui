@@ -99,7 +99,7 @@ function Resize(){
     clearTimeout(_resizeTimer);
     _resizeTimer = setTimeout(function() {
         if (TC) ReposicionaItems(mode_visu);
-    }, 500);
+    }, 1000);
 }
 function DebugHTML(str) {
     document.getElementById("debug").innerHTML = str;
