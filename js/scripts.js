@@ -94,12 +94,12 @@ function Reload() {
 }
 let _resizeTimer;
 function Resize(){
-    console.log("NEWE RESIZE ====================================");
+    console.log("RESIZE ====================================");
     //ChartResice();
     clearTimeout(_resizeTimer);
     _resizeTimer = setTimeout(function() {
         if (TC) ReposicionaItems(mode_visu);
-    }, 1000);
+    }, 200);
 }
 function DebugHTML(str) {
     document.getElementById("debug").innerHTML = str;
