@@ -256,8 +256,9 @@ const ws = {
 
 // Alias para compatibilidad
 function OpenWebsocket() {
-    console.log('Intentando conexión BLE automática...');
-    AutoConnectBLE();
+    // AQUI  NO HACEMOS NADA; LA CONEXION LA HACE EL CLIENTE EN EL DISPOSITIVO 
+    // console.log('Intentando conexión BLE automática...');
+    // AutoConnectBLE();
 }
 
 // Iniciar autoconexión al cargar la página
