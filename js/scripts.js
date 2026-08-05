@@ -94,7 +94,7 @@ function Reload() {
 }
 let _resizeTimer;
 function Resize(){
-    console.log("RESIZE ====================================");
+    console.log("NEWE RESIZE ====================================");
     //ChartResice();
     clearTimeout(_resizeTimer);
     _resizeTimer = setTimeout(function() {
